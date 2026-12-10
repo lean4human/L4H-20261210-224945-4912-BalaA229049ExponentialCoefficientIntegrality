@@ -24,6 +24,30 @@
           "value": "该命题断言，由含六个二项式系数因子的和构造出的形式指数级数在每个次数的系数均为整数。这一断言也给出了系数递推中每一步的整除性。"
         }
       },
+      "review": {
+        "boundary_cases": "The first sequence value is one and the next is seven hundred twenty-one. The formal exponential has constant coefficient one and the recurrence starts at degree zero.",
+        "correspondence": {
+          "conclusion": "Every coefficient is integral in every nonnegative degree. Lean asks for integer coefficients satisfying the constant-term normalization and the full recurrence.",
+          "correspondence": "Formal differentiation multiplies the exponential by the derivative of the exponent. Equating coefficients gives the Lean recurrence, whose step multiplier is a nonzero natural successor in the rationals. The rational coefficient sequence is therefore unique.",
+          "definitions": "The sequence is the sum over all indices from zero through the input index of six binomial factors. Their top entries run from the input index through that index plus five times the summation index.",
+          "hypotheses": "The sequence input is a nonnegative integer. The exponent starts at degree one so that its constant term vanishes, and the claimed exponential is formed over the rationals.",
+          "reviewer": "site-review-R_HPXnnpb4H8sWF-hKef75uSLQ1Pwp4Oustxqfw65Cw",
+          "scope": "The registered proposition follows the printed sequence index and the zero-based offset. The note’s examples through degree four match the shifted version, as documented in both translations.",
+          "source_statement": "OEIS A229049 FORMULA, Peter Bala’s January 13, 2016 note, asserts integrality of the formal exponential printed with the unshifted sequence."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums and products, natural binomial coefficients and integer arithmetic. The correspondence uses the usual formal differentiation rule and coefficient multiplication over the rationals.",
+        "domains": "The sequence and all indices are natural numbers. The exponential is a formal series over the rationals and the proposed coefficient witness takes integer values.",
+        "evidence": {
+          "audit_sha256": "51535092dbea39209b978a1dbb88f819514e6aa8b212b8a141c83b76e0773e95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b2245020e5ea4276cf4c9acac7c9e66b7533336ad2ca54b51d25b0c0679b64e"
+        },
+        "nonvacuity": "The binomial sum defines a value at every input and the exponential of a series with zero constant term exists over the rationals. Integer membership of its uniquely determined coefficient sequence is the assertion.",
+        "preparer": "site-publication-976badc26e90f90a33a42b710b6ac5651c175227",
+        "reviewer": "site-review-R_HPXnnpb4H8sWF-hKef75uSLQ1Pwp4Oustxqfw65Cw",
+        "source_sha256": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728",
+        "target_digest": "90657cfdf6927e79f85cdd36ae28b97739d47f749b0898f4a64af446a661ebaa"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "976badc26e90f90a33a42b710b6ac5651c175227",
         "sha256": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90657cfdf6927e79f85cdd36ae28b97739d47f749b0898f4a64af446a661ebaa"
     }
   }
