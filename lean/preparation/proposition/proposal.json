@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\geq 0$, define\n\n$$a(n)=\\sum_{k=0}^{n}\\prod_{j=0}^{5}\\binom{n+jk}{k}.$$\n\nThe sum starts at $k=0$ and includes $k=n$. In particular, $a(0)=1$ and $a(1)=721$.",
+      "id": "sequence-definition",
+      "lean_fragment": "  let a (n : ℕ) : ℕ :=\n    ∑ k ∈ Finset.range (n + 1), ∏ j ∈ Finset.range 6, (n + j * k).choose k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every coefficient of the formal power series\n\n$$\\exp\\!\\left(\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n\\right)$$\n\nis an integer. The series is formed in $\\mathbb{Q}[[x]]$, and the coefficient of $x^0$ is included.",
+      "id": "all-coefficients",
+      "lean_fragment": "  ∃ b : ℕ → ℤ,\n    b 0 = 1 ∧\n    ∀ n : ℕ,\n      ((n + 1 : ℕ) : ℤ) * b (n + 1) =\n        ∑ k ∈ Finset.range (n + 1), (a (k + 1) : ℤ) * b (n - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is an integer. The series is formed in $\\mathbb{Q}[[x]]$, and the coefficient of $x^0$ is included.",
+      "id": "constant-coefficient",
+      "lean_fragment": "  ∃ b : ℕ → ℤ,\n    b 0 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question uses the formula printed in Bala’s note with the entry’s zero-based indexing. The example coefficients printed in the same note match the exponential with $a(n-1)$ through degree four.",
+      "id": "indexing-scope",
+      "lean_fragment": "    ∀ n : ℕ,\n      ((n + 1 : ℕ) : ℤ) * b (n + 1) =\n        ∑ k ∈ Finset.range (n + 1), (a (k + 1) : ℤ) * b (n - k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-976badc26e90f90a33a42b710b6ac5651c175227",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the claim as the existence of an integer coefficient sequence with constant term one and the recurrence obtained by differentiating the formal exponential.",
+      "credit": "Peter Bala proposed the integrality claim in the formula section of OEIS entry A229049 on January 13, 2016. Paul D. Hanna is credited as the author of the sequence entry.",
+      "motivation": "The six-factor binomial sum supplies the coefficients of the exponent after division by their positive degree. Bala asks whether every coefficient of the resulting rational formal exponential is integral.",
+      "statement": "Prove that every coefficient of the formal power series\n\n$$\\exp\\!\\left(\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n\\right)$$\n\nis an integer. The series is formed in $\\mathbb{Q}[[x]]$, and the coefficient of $x^0$ is included.\n\nThe question uses the formula printed in Bala’s note with the entry’s zero-based indexing. The example coefficients printed in the same note match the exponential with $a(n-1)$ through degree four.",
+      "title": "Peter Bala’s coefficient integrality conjecture for OEIS A229049"
+    },
+    "zh": {
+      "contribution": "Lean 用整数系数序列的存在性表达原猜想。该序列的常数项为一，其余系数满足由形式指数级数求导所得的递推关系。",
+      "credit": "Peter Bala 于二零一六年一月十三日在 OEIS A229049 的公式栏提出系数整性猜想。该数列条目的作者署名为 Paul D. Hanna。",
+      "motivation": "OEIS A229049 的数列由含六个二项式系数因子的有限和给出。Bala 问的是用该数列构造的有理数形式指数级数的每个系数是否都是整数。",
+      "statement": "证明有理数上的形式幂级数\n\n$$\\exp\\!\\left(\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n\\right)$$\n\n的每个系数都是整数，其中包括常数项。\n\n题目采用 Bala 注记中印出的公式，并沿用该条目从零开始的编号。同一注记所列的例值在四次及以下与采用 $a(n-1)$ 的指数级数相符。",
+      "title": "Peter Bala 关于 OEIS A229049 的形式幂级数系数整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224945-4912-BalaA229049ExponentialCoefficientIntegrality",
+  "review_scope": {
+    "boundary_cases": "The first sequence value is one and the next is seven hundred twenty-one. The formal exponential has constant coefficient one and the recurrence starts at degree zero.",
+    "correspondence": {
+      "conclusion": "Every coefficient is integral in every nonnegative degree. Lean asks for integer coefficients satisfying the constant-term normalization and the full recurrence.",
+      "correspondence": "Formal differentiation multiplies the exponential by the derivative of the exponent. Equating coefficients gives the Lean recurrence, whose step multiplier is a nonzero natural successor in the rationals. The rational coefficient sequence is therefore unique.",
+      "definitions": "The sequence is the sum over all indices from zero through the input index of six binomial factors. Their top entries run from the input index through that index plus five times the summation index.",
+      "hypotheses": "The sequence input is a nonnegative integer. The exponent starts at degree one so that its constant term vanishes, and the claimed exponential is formed over the rationals.",
+      "reviewer": "site-review-R_HPXnnpb4H8sWF-hKef75uSLQ1Pwp4Oustxqfw65Cw",
+      "scope": "The registered proposition follows the printed sequence index and the zero-based offset. The note’s examples through degree four match the shifted version, as documented in both translations.",
+      "source_statement": "OEIS A229049 FORMULA, Peter Bala’s January 13, 2016 note, asserts integrality of the formal exponential printed with the unshifted sequence."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums and products, natural binomial coefficients and integer arithmetic. The correspondence uses the usual formal differentiation rule and coefficient multiplication over the rationals.",
+    "domains": "The sequence and all indices are natural numbers. The exponential is a formal series over the rationals and the proposed coefficient witness takes integer values.",
+    "nonvacuity": "The binomial sum defines a value at every input and the exponential of a series with zero constant term exists over the rationals. Integer membership of its uniquely determined coefficient sequence is the assertion.",
+    "preparer": "site-publication-976badc26e90f90a33a42b710b6ac5651c175227",
+    "reviewer": "site-review-R_HPXnnpb4H8sWF-hKef75uSLQ1Pwp4Oustxqfw65Cw",
+    "source_sha256": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728",
+    "target_digest": "90657cfdf6927e79f85cdd36ae28b97739d47f749b0898f4a64af446a661ebaa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "FORMULA section of OEIS A229049, Peter Bala’s entry dated January 13, 2016 on the formal exponential",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the coefficient integrality claim in the note dated January 13, 2016. Paul D. Hanna is credited as the author of the OEIS sequence entry.",
+    "revision": "976badc26e90f90a33a42b710b6ac5651c175227",
+    "sha256": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728"
+  },
+  "source_digest": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728",
+  "sources": {
+    "README.md": {
+      "sha256": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ :=\n    ∑ k ∈ Finset.range (n + 1), ∏ j ∈ Finset.range 6, (n + j * k).choose k\n  ∃ b : ℕ → ℤ,\n    b 0 = 1 ∧\n    ∀ n : ℕ,\n      ((n + 1 : ℕ) : ℤ) * b (n + 1) =\n        ∑ k ∈ Finset.range (n + 1), (a (k + 1) : ℤ) * b (n - k)\n",
+    "state": "preparing",
+    "target_digest": "90657cfdf6927e79f85cdd36ae28b97739d47f749b0898f4a64af446a661ebaa"
+  },
+  "target_id": "proposition"
+}

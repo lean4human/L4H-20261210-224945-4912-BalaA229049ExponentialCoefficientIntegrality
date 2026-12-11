@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summation includes zero and the input index. At input zero the sole summand equals one. At input one the two summands are one and seven hundred twenty.",
+      "clause": "sequence-definition",
+      "conclusion": "The Lean sum constructs the same natural value as the expanded six-factor sum in the OEIS definition.",
+      "definitions": "Each factor is the binomial coefficient with top entry the input plus the factor index times the summation index, and with bottom entry the summation index.",
+      "dependencies": "The correspondence uses the enumeration of each Finset range and the standard natural binomial coefficient supplied by Mathlib.",
+      "hypotheses": "The natural type gives the nonnegative domain specified by the zero-based OEIS offset. The definition accepts every natural input.",
+      "nonvacuity": "The summation always contains its zero index, and the product always has six factors. Every natural binomial coefficient used here is defined.",
+      "quantifiers": "The local function is defined for every natural input. The sum and product range over the full finite sets specified in the source.",
+      "scope_and_credit": "The definition is in the formula section of the OEIS entry authored by Paul D. Hanna. Bala applies that sequence in his separate integrality note.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential has constant coefficient one. At index zero the recurrence determines the degree-one coefficient as the sequence value at one.",
+      "clause": "all-coefficients",
+      "conclusion": "Integral coefficients of the exponential give the witness in Lean. Conversely, any Lean witness agrees over the rationals with those coefficients by uniqueness of the recurrence.",
+      "definitions": "Take the formal exponential of the rational series whose coefficient in each positive degree is the sequence value in that degree divided by the degree.",
+      "dependencies": "Formal differentiation of the exponential gives a product, and its degree-wise convolution gives the Lean sum. Multiplication by a positive integer is injective over the rationals.",
+      "hypotheses": "The inner formal series starts in degree one, so its exponential over the rationals is defined. Each positive integer denominator is invertible there.",
+      "nonvacuity": "A rational coefficient sequence exists by the formal exponential construction, and each successor coefficient is uniquely determined. The proposition asks for an integer-valued witness.",
+      "quantifiers": "A single integer sequence gives the coefficient in each nonnegative degree. The recurrence holds at every natural index and therefore governs every positive degree.",
+      "scope_and_credit": "The all-degree integrality assertion is Peter Bala’s January 2016 conjecture in the OEIS formula section. The exact leading constant is a separate assertion by Le Duy Phuc.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient has degree zero, and the first recurrence equation is at index zero for the coefficient in degree one.",
+      "clause": "constant-coefficient",
+      "conclusion": "The requirement that the witness at index zero equal one expresses the same normalization as the source formula.",
+      "definitions": "The coefficient of degree zero is the constant term. The formal exponential of a series with zero constant term has constant term one.",
+      "dependencies": "The constant term rule follows from the formal series definition of the exponential. The Lean equality is in the integers.",
+      "hypotheses": "The exponent begins at degree one. This ensures the normalization follows in the rational formal power series ring.",
+      "nonvacuity": "One is an integer and is the constant coefficient of the defined formal exponential. Fixing it makes the rational recurrence unique.",
+      "quantifiers": "The integer witness is indexed by all natural numbers, and its degree-zero value is fixed explicitly.",
+      "scope_and_credit": "Bala’s printed exponential and both publication translations encompass the constant term as part of the coefficient integrality claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed examples through degree four agree under the one-step shift, for which the coefficient in degree one is one. Both translations disclose the discrepancy.",
+      "clause": "indexing-scope",
+      "conclusion": "The Lean recurrence uses the same sequence arguments as the printed formula. For the printed choice the coefficient in degree one is seven hundred twenty-one.",
+      "definitions": "In the derivative, the coefficient in each nonnegative degree is the unshifted sequence value at the next index, because differentiation cancels the original denominator.",
+      "dependencies": "The offset, the values and the expanded binomial formula in the OEIS entry determine the index convention independently of the illustrative list.",
+      "hypotheses": "The entry’s zero offset applies to the sequence and the exponent starts in degree one. The illustrative coefficients do not serve as conditions on the witness.",
+      "nonvacuity": "The unshifted exponent is defined in every positive degree. The note’s numerical examples exhibit a different indexing convention through degree four.",
+      "quantifiers": "The recurrence uses the derivative coefficient at every natural index, taking the sequence value at that index plus one.",
+      "scope_and_credit": "This audit uses the formula printed in Bala’s note under the documented offset. The frozen note records the shifted examples to retain their source context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b2245020e5ea4276cf4c9acac7c9e66b7533336ad2ca54b51d25b0c0679b64e",
+  "repository": "lean4human/L4H-20261210-224945-4912-BalaA229049ExponentialCoefficientIntegrality",
+  "reviewer_operation": "site-review-R_HPXnnpb4H8sWF-hKef75uSLQ1Pwp4Oustxqfw65Cw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks the whole original integrality claim against the fixed OEIS formula and offset, including the summation endpoints, all six binomial factors, all coefficient degrees, the constant normalization and the unshifted exponent. The rational recurrence is unique and has an integer witness exactly when the formal exponential has integral coefficients. The printed example discrepancy is recorded in both translations and the neighboring conjecture on the exact leading constant has its own question and registry entry.",
+  "source_digest": "91488eb71d9b94f87241520e97a5e7d7ed1d1a03903fe41d2e8669d2c9007728",
+  "target_id": "proposition"
+}
